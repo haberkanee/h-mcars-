@@ -1,6 +1,44 @@
 {
   "crons": [
-    { "path": "/api/instagram", "schedule": "0 6 * * *" },
-    { "path": "/api/track", "schedule": "30 3 * * *" }
+    {
+      "path": "/api/instagram",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/track",
+      "schedule": "30 3 * * *"
+    }
+  ],
+  "images": {
+    "sizes": [
+      256,
+      640,
+      1200
+    ],
+    "qualities": [
+      75
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "kzgapkklsewqexeldgto.supabase.co",
+        "pathname": "^/storage/v1/object/public/auto-fotos/.*$"
+      }
+    ]
+  },
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
   ]
 }
